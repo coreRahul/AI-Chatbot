@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated particle background -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <div class="chat-card">
+
+    <!-- ===== Header ===== -->
+    <div class="chat-header">
+      <div class="header-left">
+        <div class="bot-avatar">
+          <span class="bot-icon">🤖</span>
+          <span class="status-dot"></span>
+        </div>
+        <div class="header-info">
+          <h1 class="chat-title">AI Chatbot</h1>
+          <span class="chat-subtitle" id="chat-subtitle">Online — ready to chat</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <!-- Sound toggle -->
+        <button class="icon-btn" id="sound-toggle" title="Toggle Sound" aria-label="Toggle sound">🔊</button>
+        <!-- Export chat -->
+        <button class="icon-btn" id="export-btn" title="Export Chat" aria-label="Export chat as text">📥</button>
+        <!-- Dark mode toggle -->
+        <button class="icon-btn" id="theme-toggle" title="Toggle Dark Mode" aria-label="Toggle dark mode">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <!-- Clear conversation -->
+        <button class="icon-btn" id="clear-btn" title="Clear Chat" aria-label="Clear chat history">🗑️</button>
+      </div>
+    </div>
+
+    <!-- ===== Chat window ===== -->
+    <div class="chat-window" id="chat-window" role="log" aria-live="polite" aria-label="Chat messages">
+      <!-- Messages injected by script.js -->
+    </div>
+
+    <!-- ===== Typing indicator ===== -->
+    <div class="typing-wrapper" id="typing-wrapper">
+      <div class="msg-avatar small" aria-hidden="true">🤖</div>
+      <div class="typing-indicator" id="typing-indicator" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="typing-label">Bot is typing…</p>
+    </div>
+
+    <!-- ===== Quick reply chips ===== -->
+    <div class="chips-bar" id="chips-bar" aria-label="Quick reply suggestions">
+      <button class="chip" data-msg="Hello!">👋 Hello</button>
+      <button class="chip" data-msg="What can you do?">🤔 Capabilities</button>
+      <button class="chip" data-msg="Tell me a joke">😂 Joke</button>
+      <button class="chip" data-msg="What's the time?">⏰ Time</button>
+      <button class="chip" data-msg="Motivate me">💪 Motivate</button>
+      <button class="chip" data-msg="Tell me an AI fact">🧠 AI Fact</button>
+    </div>
+
+    <!-- ===== Input area ===== -->
+    <div class="chat-input-area">
+      <div class="input-wrapper">
+        <input
+          type="text"
+          id="user-input"
+          class="chat-input"
+          placeholder="Type a message…"
+          autocomplete="off"
+          aria-label="Message input"
+          maxlength="300"
+        />
+        <span class="char-counter" id="char-counter">300</span>
+      </div>
+      <button class="send-btn" id="send-btn" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 2L11 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
